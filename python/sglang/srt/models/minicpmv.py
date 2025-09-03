@@ -47,6 +47,7 @@ from transformers import PretrainedConfig
 from sglang.srt.layers.linear import ReplicatedLinear
 from sglang.srt.layers.logits_processor import LogitsProcessor
 from sglang.srt.layers.quantization.base_config import QuantizationConfig
+from sglang.srt.layers.quantization.awq import AWQConfig, AWQMarlinConfig
 from sglang.srt.managers.mm_utils import (
     MultiModalityDataPaddingPatternTokenPairs,
     general_mm_embed_routine,
@@ -1053,6 +1054,9 @@ class MiniCPMV4_0(MiniCPMBaseModel):
         quant_config: Optional[QuantizationConfig],
         prefix: str = "",
     ) -> nn.Module:
+        if isinstance(quant_config, (AWQConfig, AWQMarlinConfig)):
+            quant_config = None
+
         model = Idefics2VisionTransformer(
             config=config.vision_config, quant_config=quant_config, prefix=prefix
         )
@@ -1070,6 +1074,8 @@ class MiniCPMV4_0(MiniCPMBaseModel):
         quant_config: Optional[QuantizationConfig] = None,
         prefix: str = "",
     ) -> nn.Module:
+        if isinstance(quant_config, (AWQConfig, AWQMarlinConfig)):
+            quant_config = None
         with set_default_torch_dtype(torch.float16):
             # The resampler in 2.6 remains consistent with the one in 2.5.
             resampler = Resampler2_5(
@@ -1215,6 +1221,9 @@ class MiniCPMV4_5(MiniCPMBaseModel):
         quant_config: Optional[QuantizationConfig],
         prefix: str = "",
     ) -> nn.Module:
+        if isinstance(quant_config, (AWQConfig, AWQMarlinConfig)):
+            quant_config = None
+            
         model = Idefics2VisionTransformer(
             config=config.vision_config, quant_config=quant_config, prefix=prefix
         )
@@ -1232,6 +1241,9 @@ class MiniCPMV4_5(MiniCPMBaseModel):
         quant_config: Optional[QuantizationConfig] = None,
         prefix: str = "",
     ) -> nn.Module:
+        if isinstance(quant_config, (AWQConfig, AWQMarlinConfig)):
+            quant_config = None
+            
         with set_default_torch_dtype(torch.float16):
             # The resampler in 2.6 remains consistent with the one in 2.5.
             resampler = Resampler4_5(
